@@ -36,6 +36,27 @@ sender identity. Comment text or unusual syntax can produce misleading
 matches; this is a small pattern-based summary, not a full RFC parser.
 Review the original headers in your trusted mail client.
 
+## Sample output
+
+Header inspection is offline and prints JSON. This is an excerpt; the real
+output is the full pretty-printed object:
+
+    $ python3 mailauth.py headers message-headers.txt
+    {
+      "from_domains_claim": ["paypa1-secure.example"],
+      "authentication_results": [
+        {"authserv_id_claim": "mx.example.org",
+         "reported_results": [{"method": "spf", "result": "softfail"},
+                              {"method": "dkim", "result": "none"},
+                              {"method": "dmarc", "result": "fail"}]}
+      ],
+      "dkim_signature_metadata": [],
+      "note": "Header claims only. Authentication-Results can be forged outside a trusted receiving boundary. ..."
+    }
+
+The `dns` mode is the only part that goes to the network; the header mode above
+never does.
+
 ## Public DNS records
 
 ```
